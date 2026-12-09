@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Varanasi Fair Fare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <header class="head">
+      <p class="eyebrow">Banaras &middot; auto &amp; rickshaw fares</p>
+      <h1>Is this fare <em>fair?</em></h1>
+      <p class="sub">Tell us about the ride. We'll tell you what locals usually pay.</p>
+    </header>
+
+    <form method="post" class="form">
+
+      <label class="field">
+        <span class="label">Distance</span>
+        <span class="input-wrap">
+          <input name="distance_m" type="number" value="3000" min="100" step="100" required>
+          <span class="unit">metres</span>
+        </span>
+      </label>
+
+      <fieldset class="field">
+        <legend class="label">Vehicle</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="vehicle" value="auto" checked><span>Auto</span></label>
+          <label class="chip"><input type="radio" name="vehicle" value="erickshaw"><span>E-rickshaw</span></label>
+          <label class="chip"><input type="radio" name="vehicle" value="cycle"><span>Cycle rickshaw</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend class="label">Mode</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="mode" value="1" checked><span>Reserved</span></label>
+          <label class="chip"><input type="radio" name="mode" value="0"><span>Shared</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend class="label">Time of day</legend>
+        <div class="chips chips-4">
+          <label class="chip"><input type="radio" name="time_of_day" value="morning"><span>Morning</span></label>
+          <label class="chip"><input type="radio" name="time_of_day" value="afternoon"><span>Afternoon</span></label>
+          <label class="chip"><input type="radio" name="time_of_day" value="evening" checked><span>Evening</span></label>
+          <label class="chip"><input type="radio" name="time_of_day" value="night"><span>Night</span></label>
+        </div>
+      </fieldset>
+
+      <div class="row">
+        <label class="field">
+          <span class="label">People</span>
+          <input name="people" type="number" min="1" max="4" value="2">
+        </label>
+        <label class="field">
+          <span class="label">Bags</span>
+          <input name="bags" type="number" min="0" max="3" value="1">
+        </label>
+      </div>
+
+      <fieldset class="field">
+        <legend class="label">Are you a tourist?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="is_tourist" value="1" checked><span>Yes</span></label>
+          <label class="chip"><input type="radio" name="is_tourist" value="0"><span>No, local</span></label>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="btn">Check the fair fare</button>
+    </form>
+
+    {% if fare %}
+    <section class="result" aria-live="polite">
+      <p class="result-label">Fair fare</p>
+      <p class="result-value"><span class="approx">about</span> &#8377;{{ fare }}</p>
+      <p class="result-note">If the driver asks for much more than this, bargain.</p>
+    </section>
+    {% endif %}
+  </main>
+
+  <footer class="foot">Made in Varanasi</footer>
+</body>
+</html>

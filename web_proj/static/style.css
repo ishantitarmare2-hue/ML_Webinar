@@ -1,0 +1,338 @@
+/* Varanasi Fair Fare — ghat sandstone, saffron, Ganga teal */
+
+:root {
+  --paper: #f3ebdf;
+  --paper-deep: #e9dcc8;
+  --card: #fffaf2;
+  --ink: #221b16;
+  --ink-soft: #6b5d52;
+  --line: #e2d4c0;
+  --saffron: #d9652b;
+  --saffron-deep: #b84f1c;
+  --ganga: #1d5b57;
+  --ganga-soft: #e3efec;
+  --radius: 14px;
+  --display: "Fraunces", Georgia, serif;
+  --body: "Figtree", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--body);
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(217, 101, 43, 0.10), transparent 40%),
+    radial-gradient(circle at 90% 85%, rgba(29, 91, 87, 0.12), transparent 45%),
+    repeating-linear-gradient(0deg, transparent 0 22px, rgba(34, 27, 22, 0.025) 22px 23px);
+  padding: 48px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- Card ---------- */
+
+.card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 32px 28px 28px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 24px 48px -24px rgba(60, 40, 20, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+/* thin saffron + teal band on top, like a ghat step edge */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--saffron) 0 62%, var(--ganga) 62% 100%);
+}
+
+/* ---------- Header ---------- */
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--saffron-deep);
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 2.3rem;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+h1 em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--ganga);
+}
+
+.sub {
+  margin: 10px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ---------- Form ---------- */
+
+.form {
+  margin-top: 26px;
+  display: grid;
+  gap: 20px;
+}
+
+.field {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.label {
+  display: block;
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+input[type="number"] {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 0.4;
+}
+
+input[type="number"]:focus {
+  outline: none;
+  border-color: var(--ganga);
+  box-shadow: 0 0 0 4px rgba(29, 91, 87, 0.12);
+}
+
+.input-wrap {
+  position: relative;
+  display: block;
+}
+
+.input-wrap input { padding-right: 80px; }
+
+.unit {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+/* ---------- Chips (radio buttons) ---------- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chips-4 { display: grid; grid-template-columns: repeat(4, 1fr); }
+
+.chip {
+  position: relative;
+  flex: 1 1 auto;
+  cursor: pointer;
+}
+
+.chip input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.chip span {
+  display: block;
+  text-align: center;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
+  white-space: nowrap;
+}
+
+.chip:hover span { border-color: #cdb99d; }
+
+.chip input:checked + span {
+  background: var(--ganga);
+  border-color: var(--ganga);
+  color: #fff;
+  font-weight: 600;
+}
+
+.chip input:focus-visible + span {
+  box-shadow: 0 0 0 4px rgba(29, 91, 87, 0.18);
+}
+
+.chip:active span { transform: scale(0.97); }
+
+/* ---------- Button ---------- */
+
+.btn {
+  margin-top: 6px;
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #fff;
+  background: var(--saffron);
+  border: 0;
+  border-radius: var(--radius);
+  padding: 15px 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--saffron-deep);
+  transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
+}
+
+.btn:hover { background: #e2702f; }
+
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--saffron-deep);
+}
+
+.btn:focus-visible {
+  outline: 3px solid rgba(217, 101, 43, 0.35);
+  outline-offset: 3px;
+}
+
+/* ---------- Result (ticket style) ---------- */
+
+.result {
+  margin-top: 26px;
+  padding: 20px 22px;
+  background: var(--ganga-soft);
+  border: 1.5px dashed rgba(29, 91, 87, 0.45);
+  border-radius: var(--radius);
+  position: relative;
+  animation: rise 0.35s ease-out;
+}
+
+/* ticket notches */
+.result::before,
+.result::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  background: var(--card);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+.result::before { left: -10px; }
+.result::after { right: -10px; }
+
+.result-label {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ganga);
+}
+
+.result-value {
+  margin: 4px 0 0;
+  font-family: var(--display);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.approx {
+  font-family: var(--body);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  margin-right: 4px;
+}
+
+.result-note {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Footer ---------- */
+
+.foot {
+  margin-top: 22px;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 420px) {
+  body { padding-top: 24px; }
+  .card { padding: 28px 20px 22px; border-radius: 18px; }
+  h1 { font-size: 2rem; }
+  .chips-4 { grid-template-columns: repeat(2, 1fr); }
+  .chip span { font-size: 0.85rem; padding: 10px 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
