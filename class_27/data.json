@@ -1,0 +1,11 @@
+{
+    "name": "Rahul",
+    "age": 25,
+    "city": ["Varanasi", "Ayodhya"],
+    "isStudent": true,
+    "skills": {
+        "programming": ["Python", "Java"],
+        "sports": ["Cricket", "Football"]
+    }
+    
+}

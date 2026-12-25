@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn JavaScript | getElementById</title>
+  <style>
+    body { background: #f5f2e7; color: #191c24; font: 17px system-ui; margin: 10vh auto; max-width: 440px; padding: 20px; }
+    h1 { font-size: 28px; }
+    form { display: grid; gap: 12px; background: #171a21; color: white; padding: 24px; border-radius: 14px; }
+    input, button { padding: 12px; font: inherit; border: none; border-radius: 6px; min-width: 0; }
+    button { background: #ffda72; font-weight: bold; cursor: pointer; margin-top: 8px; }
+    #out { margin-top: 18px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Every element can have an id</h1>
+  <form id="f">
+    <label for="amount">Amount</label>
+    <input id="amount" type="number" step="any" placeholder="500" required>
+
+    <label for="hour">Hour</label>
+    <input id="hour" type="number" step="any" placeholder="2" required>
+
+    <button type="submit">Check</button>
+  </form>
+  <div id="out" role="status"></div>
+
+  <script>
+    // Find each HTML element using its unique id.
+    const form = document.getElementById("f");
+    const amount = document.getElementById("amount");
+    const hour = document.getElementById("hour");
+    const out = document.getElementById("out");
+
+    // Run when you click Check or press Enter.
+    form.addEventListener("submit", function (event) {
+      event.preventDefault(); // Keep the page from reloading.
+
+      // Read the current values and display them in the result box.
+      out.textContent = "Amount: " + amount.value + " | Hour: " + hour.value;
+    });
+  </script>
+</body>
+</html>
